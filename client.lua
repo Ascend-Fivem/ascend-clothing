@@ -1034,7 +1034,12 @@ RegisterNetEvent('ascend-clothes:client:CreateFirstCharacter', function()
     end)
 end)
 
-RegisterNetEvent('ascend-clothes:loadSkin', function(_, model, data)
+RegisterNetEvent('ascend-clothes:loadSkin', function(noSkin, model, data)
+    -- No saved skin for this character (e.g. creation was interrupted): open the creator instead of leaving the default ped
+    if noSkin or model == nil or model == false then
+        TriggerEvent('ascend-clothes:client:CreateFirstCharacter')
+        return
+    end
     model = model ~= nil and tonumber(model) or false
     Citizen.CreateThread(function()
         RequestModel(model)

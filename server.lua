@@ -1,4 +1,4 @@
-local QBCore = exports['ascend-base']:GetCoreObject({ 'Functions' })
+local Ascend = exports['ascend-base']:GetCoreObject({ 'Functions' })
 
 RegisterServerEvent('ascend-clothing:saveSkin', function(model, skin)
     local src = source
@@ -66,7 +66,7 @@ RegisterServerEvent('ascend-clothing:server:removeOutfit', function(outfitName, 
     end)
 end)
 
-QBCore.Functions.CreateCallback('ascend-clothing:server:getOutfits', function(source, cb)
+Ascend.Functions.CreateCallback('ascend-clothing:server:getOutfits', function(source, cb)
     local src = source
     local Player = exports['ascend-base']:GetPlayer(src)
     local anusVal = {}
