@@ -8,6 +8,7 @@ version '1.0.0'
 ui_page 'html/index.html'
 
 shared_scripts {
+    '@ascend-base/bridge/qb/names.lua', -- keep first
     '@ascend-base/shared/locale.lua',
     'locales/en.lua',
     'locales/*.lua',
@@ -32,3 +33,5 @@ files {
     'html/reset.css',
     'html/script.js'
 }
+
+provide 'qb-clothing'

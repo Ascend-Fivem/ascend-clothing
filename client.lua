@@ -1034,12 +1034,7 @@ RegisterNetEvent('ascend-clothes:client:CreateFirstCharacter', function()
     end)
 end)
 
-RegisterNetEvent('ascend-clothes:loadSkin', function(noSkin, model, data)
-    -- No saved skin for this character (e.g. creation was interrupted): open the creator instead of leaving the default ped
-    if noSkin or model == nil or model == false then
-        TriggerEvent('ascend-clothes:client:CreateFirstCharacter')
-        return
-    end
+RegisterNetEvent('ascend-clothes:loadSkin', function(_, model, data)
     model = model ~= nil and tonumber(model) or false
     Citizen.CreateThread(function()
         RequestModel(model)
@@ -1557,6 +1552,7 @@ RegisterNUICallback('close', function(_, cb)
     disableCam()
     FreezeEntityPosition(PlayerPedId(), false)
     TriggerEvent('ascend-clothing:client:onMenuClose')
+    TriggerEvent('qb-clothing:client:onMenuClose')
     cb('ok')
 end)
 RegisterNUICallback('getCatergoryItems', function(data, cb)
